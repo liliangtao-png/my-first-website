@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>热搜榜 - 全网热点</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<!-- 头部：导航+搜索栏+登录按钮 -->
+<header class="header">
+  <div class="container">
+    <!-- 网站logo -->
+    <div class="logo">
+      <a href="index.html">热搜榜</a>
+    </div>
+
+    <!-- 登录按钮 -->
+    <div class="login-btn-box">
+      <span class="login-btn" onclick="showLoginModal()">登录</span>
+    </div>
+
+    <!-- 导航栏：首页、分类、各榜单 -->
+    <nav class="nav">
+      <ul>
+        <li><a href="#home" class="active">首页</a></li>
+        <li><a href="#category">分类</a></li>
+        <li><a href="#hot24">24小时热搜</a></li>
+        <li><a href="#weekRank">周榜</a></li>
+        <li><a href="#monthRank">月榜</a></li>
+      </ul>
+    </nav>
+
+    <!-- 搜索栏 -->
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="搜索热搜关键词...">
+      <button id="searchBtn">搜索</button>
+    </div>
+  </div>
+</header>
+
+<!-- 主内容区 -->
+<main class="main">
+  <div class="container">
+    <!-- 首页模块（默认显示） -->
+    <section id="home" class="content-section active-section">
+      <h2>首页 · 全网综合热搜</h2>
+      <div class="hot-list" id="homeHotList">
+        <!-- JS填充内容 -->
+      </div>
+    </section>
+
+    <!-- 分类模块（默认隐藏） -->
+    <section id="category" class="content-section">
+      <h2>热搜分类</h2>
+      <div class="category-list">
+        <div class="category-item"><a href="#category-ent">娱乐</a></div>
+        <div class="category-item"><a href="#category-tech">科技</a></div>
+        <div class="category-item"><a href="#category-social">社会</a></div>
+        <div class="category-item"><a href="#category-sport">体育</a></div>
+        <div class="category-item"><a href="#category-finance">财经</a></div>
+      </div>
+      <!-- 分类下的热搜列表 -->
+      <div id="category-ent" class="category-content">
+        <h3>娱乐热搜</h3>
+        <div class="hot-list" id="entHotList"></div>
+      </div>
+      <div id="category-tech" class="category-content">
+        <h3>科技热搜</h3>
+        <div class="hot-list" id="techHotList"></div>
+      </div>
+      <div id="category-social" class="category-content">
+        <h3>社会热搜</h3>
+        <div class="hot-list" id="socialHotList"></div>
+      </div>
+      <div id="category-sport" class="category-content">
+        <h3>体育热搜</h3>
+        <div class="hot-list" id="sportHotList"></div>
+      </div>
+      <div id="category-finance" class="category-content">
+        <h3>财经热搜</h3>
+        <div class="hot-list" id="financeHotList"></div>
+      </div>
+    </section>
+
+    <!-- 24小时热搜模块（默认隐藏） -->
+    <section id="hot24" class="content-section">
+      <h2>24小时热搜榜</h2>
+      <div class="hot-list" id="hot24List"></div>
+    </section>
+
+    <!-- 周榜模块（默认隐藏） -->
+    <section id="weekRank" class="content-section">
+      <h2>本周热搜榜</h2>
+      <div class="hot-list" id="weekRankList"></div>
+    </section>
+
+    <!-- 月榜模块（默认隐藏） -->
+    <section id="monthRank" class="content-section">
+      <h2>本月热搜榜</h2>
+      <div class="hot-list" id="monthRankList"></div>
+    </section>
+
+    <!-- 搜索结果模块（默认隐藏） -->
+    <section id="searchResult" class="content-section">
+      <h2>搜索结果</h2>
+      <div class="hot-list" id="searchResultList"></div>
+    </section>
+  </div>
+</main>
+
+<!-- 底部 -->
+<footer class="footer">
+  <div class="container">
+    <p>© 2025 热搜榜 - 模拟热搜网站（仅前端演示）</p>
+  </div>
+</footer>
+
+ 登录弹窗
+<div class="login-modal-mask" id="loginModalMask" onclick="hideLoginModal()">
+  <div class="login-modal" onclick="event.stopPropagation()">
+    <!-- 关闭叉号 -->
+    <span class="login-close-btn" onclick="hideLoginModal()">×</span>
+
+    <!-- 登录/注册标签 -->
+    <div class="login-tabs">
+      <div class="login-tab active" data-tab="login">登录</div>
+      <div class="login-tab" data-tab="register">注册</div>
+    </div>
+
+    <!-- 登录表单 -->
+    <div class="login-form active">
+      <div class="form-group">
+        <label for="login-username">用户名</label>
+        <input type="text" id="login-username" placeholder="请输入用户名">
+      </div>
+      <div class="form-group">
+        <label for="login-password">密码</label>
+        <div class="password-box">
+          <input type="password" id="login-password" placeholder="请输入密码">
+          <span class="password-toggle" onclick="togglePassword('login-password')">👁️</span>
+        </div>
+      </div>
+      <button class="form-btn" onclick="doLogin()">登录</button>
+      <div class="form-link">
+        <a href="forgot.html" target="_self">忘记密码？</a>
+      </div>
+      <div class="form-tip" id="login-tip"></div>
+    </div>
+
+    <!-- 注册表单 -->
+    <div class="register-form">
+      <div class="form-group">
+        <label for="reg-username">用户名</label>
+        <input type="text" id="reg-username" placeholder="请设置用户名">
+      </div>
+      <div class="form-group">
+        <label for="reg-phone">手机号</label>
+        <input type="tel" id="reg-phone" placeholder="请输入手机号">
+      </div>
+      <div class="form-group">
+        <label for="reg-password">密码</label>
+        <div class="password-box">
+          <input type="password" id="reg-password" placeholder="请设置密码（6-16位）">
+          <span class="password-toggle" onclick="togglePassword('reg-password')">👁️</span>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="reg-confirm">确认密码</label>
+        <div class="password-box">
+          <input type="password" id="reg-confirm" placeholder="请再次输入密码">
+          <span class="password-toggle" onclick="togglePassword('reg-confirm')">👁️</span>
+        </div>
+      </div>
+      <button class="form-btn" onclick="doRegister()">注册</button>
+      <div class="form-link">
+        <a href="javascript:switchTab('login')">已有账号？立即登录</a>
+      </div>
+      <div class="form-tip" id="reg-tip"></div>
+    </div>
+  </div>
+</div>
+
+<!-- 引入脚本 -->
+<script src="js/script.js"></script>
+<!-- 全能浮动窗口 -->
+<div class="float-window" id="floatWindow">
+  <!-- 拖拽标题栏 + 关闭按钮 -->
+  <div class="float-header" id="floatHeader">
+    <span class="float-title">热搜全能助手</span>
+    <span class="float-close" onclick="closeFloatWindow()">×</span>
+  </div>
+
+  <!-- 核心功能区 -->
+  <div class="float-content">
+    <!-- 1. 热搜榜单切换 -->
+    <div class="float-tabs">
+      <button class="float-tab-btn active" data-tab="hot24" onclick="switchFloatTab('hot24')">24小时榜</button>
+      <button class="float-tab-btn" data-tab="week" onclick="switchFloatTab('week')">周榜</button>
+      <button class="float-tab-btn" data-tab="month" onclick="switchFloatTab('month')">月榜</button>
+    </div>
+
+    <!-- 2. 热搜列表展示区 -->
+    <div class="float-hot-list" id="floatHotList">
+      <!-- JS动态加载内容 -->
+    </div>
+
+    <!-- 3. 热搜分类筛选 -->
+    <div class="float-category">
+      <select class="float-category-select" onchange="filterFloatCategory(this.value)">
+        <option value="all">全部分类</option>
+        <option value="ent">娱乐</option>
+        <option value="tech">科技</option>
+        <option value="social">社会</option>
+        <option value="sport">体育</option>
+        <option value="finance">财经</option>
+      </select>
+    </div>
+
+    <!-- 4. 搜索功能 -->
+    <div class="float-search">
+      <input type="text" class="float-search-input" id="floatSearchInput" placeholder="搜索热搜关键词...">
+      <button class="float-search-btn" onclick="doFloatSearch()">搜索</button>
+    </div>
+
+    <!-- 5. 快捷功能按钮 -->
+    <div class="float-btns">
+      <button class="float-btn" onclick="showLoginModal()">登录/注册</button>
+      <button class="float-btn" onclick="backToTop()">回到顶部</button>
+    </div>
+  </div>
+</div>
+<!-- 全能浮动窗口唤起按钮（右下角悬浮） -->
+<!-- 引入FontAwesome图标库（放到<head>里） -->
+<link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<!-- 按钮替换为图标 -->
+<div class="float-trigger-btn" id="floatTriggerBtn" style="position: fixed;">
+  <i class="fa-solid fa-fire"></i> <!-- 火焰图标 -->
+</div></div>
+</body>
+</html>

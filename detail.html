@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>新闻详情 - 热搜榜</title>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- 新增详情页专属样式 -->
+  <style>
+    .detail-container {
+      max-width: 800px;
+      margin: 30px auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    }
+    .detail-rank {
+      display: inline-block;
+      width: 40px;
+      height: 40px;
+      line-height: 40px;
+      text-align: center;
+      background: #e6162d;
+      color: #fff;
+      border-radius: 50%;
+      font-size: 18px;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+    .detail-title {
+      font-size: 24px;
+      color: #333;
+      margin-bottom: 15px;
+      padding-bottom: 15px;
+      border-bottom: 1px solid #eee;
+    }
+    .detail-desc {
+      font-size: 16px;
+      color: #666;
+      line-height: 1.8;
+      margin-bottom: 20px;
+    }
+
+    .back-btn {
+      display: inline-block;
+      margin-top: 30px;
+      padding: 10px 20px;
+      background: #e6162d;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 4px;
+    }
+    .back-btn:hover {
+      background: #d01426;
+    }
+    .detail-color-block {
+       width: 100%;
+       max-width: 800px;
+       margin: 20px auto;
+       border-radius: 8px;
+     }
+
+  </style>
+</head>
+<body>
+<div class="detail-container">
+  <!-- 接收URL参数并渲染内容 -->
+  <div class="detail-rank" id="detailRank"></div>
+  <h1 class="detail-title" id="detailTitle"></h1>
+  <div class="detail-desc" id="detailDesc"></div>
+  <!-- 文章正文 -->
+  <div class="detail-color-block" style="margin: 20px 0; border-radius: 8px; height: 200px;"></div>
+  <div class="detail-content">
+    <p>【模拟新闻正文】</p>
+    <p>这是该热搜的完整新闻内容（模拟数据）：Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+    <p> Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+    <p>（注：真实场景中，此处内容会从后端接口获取，本示例为前端模拟。）</p>
+  </div>
+  <a href="index.html" class="back-btn">返回热搜首页</a>
+</div>
+
+<script>
+  // 从URL中获取参数并渲染到详情页
+  window.onload = function() {
+    // 获取URL参数并渲染内容
+    const urlParams = new URLSearchParams(window.location.search);
+    const rank = urlParams.get('rank');
+    const title = decodeURIComponent(urlParams.get('title'));
+    const desc = decodeURIComponent(urlParams.get('desc'));
+
+    // 渲染到页面
+    document.getElementById('detailRank').innerText = rank;
+    document.getElementById('detailTitle').innerText = title;
+    document.getElementById('detailDesc').innerText = desc;
+
+    // 给详情页色块生成随机颜色
+    const detailBlock = document.querySelector('.detail-color-block');
+    const r = Math.floor(Math.random() * 150) + 100;
+    const g = Math.floor(Math.random() * 150) + 100;
+    const b = Math.floor(Math.random() * 150) + 100;
+    detailBlock.style.backgroundColor = `rgb(${r}, ${g}, ${b})`;
+    detailBlock.style.border = '1px solid #eee';
+  };
+</script>
+</body>
+</html>

@@ -1,0 +1,763 @@
+/* 全局重置样式（消除浏览器默认样式） */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Microsoft Yahei", sans-serif;
+}
+
+/* 容器样式（居中+限制宽度） */
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* 头部样式 */
+.header {
+    background-color: #fff;
+    border-bottom: 1px solid #eee;
+    padding: 15px 0;
+    position: sticky;
+    top: 0;
+    z-index: 999;
+}
+
+.header .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+/* Logo样式 */
+.logo a {
+    font-size: 24px;
+    font-weight: bold;
+    color: #e6162d; /* 热搜红 */
+    text-decoration: none;
+}
+
+/* 导航栏样式 */
+.nav ul {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+.nav a {
+    text-decoration: none;
+    color: #333;
+    font-size: 16px;
+    padding: 5px 0;
+}
+
+.nav a.active {
+    color: #e6162d;
+    border-bottom: 2px solid #e6162d;
+}
+
+.nav a:hover {
+    color: #e6162d;
+}
+
+/* 搜索栏样式 */
+.search-box {
+    display: flex;
+    gap: 5px;
+    width: 280px;
+}
+
+.search-box input {
+    flex: 1;
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    outline: none;
+}
+
+.search-box input:focus {
+    border-color: #e6162d;
+}
+
+.search-box button {
+    padding: 8px 18px;
+    background-color: #e6162d;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.search-box button:hover {
+    background-color: #d01426;
+}
+
+/* 主内容区样式 */
+.main {
+    padding: 30px 0;
+    background-color: #f9f9f9;
+    min-height: calc(100vh - 120px);
+}
+
+/* 内容模块样式（默认隐藏，active-section显示） */
+.content-section {
+    display: none;
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.content-section.active-section {
+    display: block;
+}
+
+/* 标题样式 */
+.content-section h2 {
+    font-size: 20px;
+    color: #333;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #eee;
+}
+
+.content-section h3 {
+    font-size: 18px;
+    color: #333;
+    margin: 15px 0;
+}
+
+/* 分类列表样式 */
+.category-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.category-item a {
+    display: inline-block;
+    padding: 8px 18px;
+    background-color: #f0f0f0;
+    color: #333;
+    text-decoration: none;
+    border-radius: 20px;
+}
+
+.category-item a:hover {
+    background-color: #e6162d;
+    color: #fff;
+}
+
+/* 分类内容默认隐藏 */
+.category-content {
+    display: none;
+}
+
+/* 热搜列表样式 */
+.hot-list {
+    list-style: none;
+}
+
+.hot-list li {
+    display: flex;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid #f0f0f0;
+    cursor: pointer;
+    justify-content: space-between; /* 文字和色块分开 */
+}
+
+/* 热搜排名样式（前3名标红） */
+.hot-list li .rank {
+    width: 30px;
+    height: 30px;
+    line-height: 30px;
+    text-align: center;
+    border-radius: 50%;
+    background-color: #f0f0f0;
+    color: #666;
+    margin-right: 15px;
+    font-weight: bold;
+}
+
+.hot-list li:nth-child(1) .rank {
+    background-color: #e6162d;
+    color: #fff;
+}
+
+.hot-list li:nth-child(2) .rank {
+    background-color: #ff6700;
+    color: #fff;
+}
+
+.hot-list li:nth-child(3) .rank {
+    background-color: #ffb800;
+    color: #fff;
+}
+
+/* 热搜内容样式 */
+.hot-list li .content {
+    flex: 1;
+    margin-right: 10px;
+    overflow: hidden; /* 文字溢出时省略，不换行遮挡 */
+}
+
+.hot-list li .content .title {
+    font-size: 16px;
+    color: #333;
+    margin-bottom: 5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.hot-list li .content .desc {
+    font-size: 12px;
+    color: #999;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* 热搜条目hover效果 */
+.hot-list li:hover {
+    background-color: #f8f8f8;
+}
+
+/* 热搜条目颜色块样式（替代图片，无API） */
+.hot-list li .hot-color-block {
+    width: 60px;          /* 和原图片尺寸一致 */
+    height: 60px;         /* 正方形色块 */
+    border-radius: 4px;   /* 圆角美化 */
+    margin-left: 15px;    /* 与文字保持间距，不挤压 */
+    flex-shrink: 0;       /* 防止色块被压缩 */
+    border: 1px solid #eee; /* 加边框，增强视觉效果 */
+}
+
+/* 底部样式 */
+.footer {
+    background-color: #333;
+    color: #fff;
+    text-align: center;
+    padding: 15px 0;
+    font-size: 14px;
+}
+
+/* 登录按钮样式（左上角） */
+.login-btn-box {
+    margin-right: 20px;
+}
+
+.login-btn {
+    display: inline-block;
+    padding: 8px 18px;
+    background-color: #e6162d;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 4px;
+    font-size: 14px;
+    cursor: pointer; /* 新增：鼠标悬浮显示小手 */
+}
+
+.login-btn:hover {
+    background-color: #d01426;
+}
+
+/* 登录弹窗遮罩层 */
+.login-modal-mask {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 9999;
+    display: none; /* 默认隐藏 */
+    align-items: center;
+    justify-content: center;
+}
+
+/* 登录弹窗容器 */
+.login-modal {
+    width: 100%;
+    max-width: 400px;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+    padding: 20px;
+    position: relative;
+}
+
+/* 弹窗关闭按钮（右上角灰色叉号） */
+.login-close-btn {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    font-size: 20px;
+    color: #999; /* 灰色 */
+    cursor: pointer;
+    width: 30px;
+    height: 30px;
+    line-height: 30px;
+    text-align: center;
+}
+
+.login-close-btn:hover {
+    color: #333; /* hover变深灰 */
+    background-color: #f0f0f0;
+    border-radius: 50%;
+}
+
+/* 登录页面专属样式 */
+.login-page {
+    min-height: 100vh;
+    background-color: #f9f9f9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.login-container {
+    width: 100%;
+    max-width: 400px;
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+}
+
+/* 标签切换样式 */
+.login-tabs {
+    display: flex;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #eee;
+}
+
+.login-tab {
+    flex: 1;
+    text-align: center;
+    padding: 10px 0;
+    cursor: pointer;
+    color: #666;
+    font-size: 16px;
+}
+
+.login-tab.active {
+    color: #e6162d;
+    border-bottom: 2px solid #e6162d;
+}
+
+/* 表单样式 */
+.login-form, .register-form, .forgot-form {
+    display: none;
+}
+
+.login-form.active, .register-form.active, .forgot-form.active {
+    display: block;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #333;
+    font-size: 14px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    outline: none;
+    font-size: 14px;
+}
+
+.form-group input:focus {
+    border-color: #e6162d;
+}
+
+/* 密码显示/隐藏切换 */
+.password-box {
+    position: relative;
+}
+
+.password-toggle {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: #999;
+}
+
+/* 按钮样式 */
+.form-btn {
+    width: 100%;
+    padding: 12px 0;
+    background-color: #e6162d;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-bottom: 15px;
+}
+
+.form-btn:hover {
+    background-color: #d01426;
+}
+
+/* 辅助链接 */
+.form-link {
+    text-align: right;
+    font-size: 14px;
+}
+
+.form-link a {
+    color: #e6162d;
+    text-decoration: none;
+}
+
+.form-link a:hover {
+    text-decoration: underline;
+}
+
+/* 提示信息 */
+.form-tip {
+    text-align: center;
+    font-size: 12px;
+    color: #f00;
+    margin-top: 10px;
+    display: none;
+}
+
+/* 返回首页按钮：文章后水平居中 */
+.back-btn {
+    display: block;
+    margin: 30px auto 0;
+    width: fit-content;
+    padding: 10px 20px;
+    background: #e6162d;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 4px;
+    text-align: center;
+    clear: both;
+    float: none;
+}
+
+.back-btn:hover {
+    background: #d01426;
+}
+
+/* 确保文章容器不干扰按钮布局 */
+.detail-content {
+    display: block;
+    margin-bottom: 20px;
+}
+
+.detail-container {
+    max-width: 800px;
+    margin: 30px auto;
+    background: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    text-align: left;
+}
+
+/* ========== 全能浮动窗口核心样式（合并去重+拖拽优化） ========== */
+.float-window {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    width: 320px;
+    max-height: 80vh;
+    overflow-y: auto;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 3px 20px rgba(0,0,0,0.2);
+    z-index: 9999;
+    max-width: calc(100% - 40px);
+    transition: none; /* 移除过渡，拖拽无延迟 */
+}
+
+/* 拖拽标题栏 */
+.float-header {
+    padding: 12px 15px;
+    background: #e6162d;
+    color: #fff;
+    font-size: 15px;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: move; /* 提示可拖拽 */
+    position: sticky;
+    top: 0;
+    user-select: none; /* 禁止选中文本 */
+}
+
+/* 关闭按钮 */
+.float-close {
+    width: 22px;
+    height: 22px;
+    line-height: 22px;
+    text-align: center;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.3);
+    cursor: pointer;
+    font-size: 18px;
+}
+.float-close:hover {
+    background: rgba(255,255,255,0.5);
+}
+
+/* 功能区容器 */
+.float-content {
+    padding: 15px;
+    font-size: 14px;
+}
+
+/* 榜单切换标签 */
+.float-tabs {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+}
+.float-tab-btn {
+    flex: 1;
+    padding: 6px 0;
+    background: #f5f5f5;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 13px;
+}
+.float-tab-btn.active {
+    background: #e6162d;
+    color: #fff;
+}
+
+/* 热搜列表 */
+.float-hot-list {
+    max-height: 200px;
+    overflow-y: auto;
+    margin-bottom: 10px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+}
+.float-hot-list-item {
+    display: flex;
+    align-items: center;
+    padding: 6px 0;
+    cursor: pointer;
+}
+.float-hot-list-item .rank {
+    width: 20px;
+    height: 20px;
+    line-height: 20px;
+    text-align: center;
+    background: #e6162d;
+    color: #fff;
+    border-radius: 50%;
+    font-size: 12px;
+    margin-right: 8px;
+}
+.float-hot-list-item .title {
+    flex: 1;
+    font-size: 13px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.float-hot-list-item .color-block {
+    width: 30px;
+    height: 30px;
+    border-radius: 4px;
+    margin-left: 8px;
+    border: 1px solid #eee;
+}
+
+/* 分类筛选 */
+.float-category {
+    margin-bottom: 10px;
+}
+.float-category-select {
+    width: 100%;
+    padding: 6px;
+    border: 1px solid #eee;
+    border-radius: 4px;
+    font-size: 13px;
+}
+
+/* 搜索框 */
+.float-search {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 10px;
+}
+.float-search-input {
+    flex: 1;
+    padding: 6px;
+    border: 1px solid #eee;
+    border-radius: 4px;
+    font-size: 13px;
+}
+.float-search-btn {
+    padding: 6px 12px;
+    background: #e6162d;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+/* 快捷功能按钮 */
+.float-btns {
+    display: flex;
+    gap: 10px;
+}
+.float-btn {
+    flex: 1;
+    padding: 8px 0;
+    background: #e6162d;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 13px;
+}
+.float-btn:hover {
+    background: #d01426;
+}
+
+/* 滚动条美化 */
+.float-window::-webkit-scrollbar,
+.float-hot-list::-webkit-scrollbar {
+    width: 6px;
+}
+.float-window::-webkit-scrollbar-thumb,
+.float-hot-list::-webkit-scrollbar-thumb {
+    background: #ddd;
+    border-radius: 3px;
+}
+.float-window::-webkit-scrollbar-thumb:hover {
+    background: #ccc;
+}
+
+/* 浮动唤起按钮（支持拖拽） */
+.float-trigger-btn {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    width: 45px;
+    height: 45px;
+    line-height: 45px;
+    text-align: center;
+    background: #e6162d;
+    color: #fff;
+    border-radius: 50%;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+    cursor: pointer;
+    font-size: 16px;
+    z-index: 9998;
+    transition: all 0.2s ease;
+    user-select: none;
+    -webkit-user-select: none;
+}
+.float-trigger-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+    background: #d01426;
+}
+.float-trigger-btn.hide {
+    display: none;
+}
+.float-trigger-btn:active {
+    transform: scale(0.95);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+.float-trigger-btn::after {
+    content: '打开热搜助手';
+    position: absolute;
+    right: 60px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: #333;
+    color: #fff;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    display: none;
+    white-space: nowrap;
+}
+.float-trigger-btn:hover::after {
+    display: block;
+}
+
+/* 移动端适配（屏幕宽度≤768px） */
+@media (max-width: 768px) {
+    .header .container {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .nav ul {
+        gap: 15px;
+    }
+
+    .search-box {
+        width: 100%;
+    }
+
+    .category-list {
+        gap: 10px;
+    }
+
+    .category-item a {
+        padding: 6px 12px;
+        font-size: 14px;
+    }
+
+    .login-btn-box {
+        margin-right: 0;
+        margin-top: 10px;
+    }
+
+    .hot-list li .hot-color-block {
+        width: 40px;
+        height: 40px;
+        margin-left: 10px;
+    }
+}
+#floatTriggerBtn {
+    /* 原有基础样式（示例） */
+    position: fixed;
+    width: 40px;
+    height: 40px;
+    background: #ff4400;
+    border-radius: 50%;
+    cursor: move;
+    bottom: 20px;
+    right: 20px;
+    z-index: 9998;
+
+    /* 核心：消除拖拽延迟的关键属性 */
+    user-select: none; /* 禁用文本选中 */
+    -webkit-user-select: none; /* 兼容webkit内核 */
+    -webkit-user-drag: none; /* 禁用浏览器原生拖拽 */
+    touch-action: none; /* 禁用触摸延迟（移动端） */
+    pointer-events: auto; /* 确保事件无穿透延迟 */
+    -webkit-tap-highlight-color: transparent; /* 消除移动端点击高亮延迟 */
+    transition: none !important; /* 移除所有过渡动画（关键！动画会导致位置更新延迟） */
+}
